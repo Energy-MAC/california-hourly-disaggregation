@@ -3,6 +3,24 @@
 Substation-level hourly electricity load for California, built for capacity-expansion
 planning research.
 
+## At a glance
+
+- **Question.** Public load projections (IEPR, RESOLVE, ReEDS) give statewide or regional
+  totals, but nodal planning models need to know which bus carries the load, hour by hour.
+- **Approach.** Place those projections at 1,347 real PG&E, SCE and SDG&E substations, then
+  on the 8,870 buses of the California Test System (CATS). Every method conserves the
+  statewide total in every hour, so methods differ only in *where* load goes.
+- **Headline result.** The stochastic method, validated on EIA-930 data for 2015–2025,
+  recovers substation load ranges with a median error of 1.1% and tracks hourly totals
+  with 0.40% error ([Validation](#validation)).
+- **Status.** Outputs are used in capacity-expansion studies at UC Berkeley; a working
+  paper on how the placement method changes dispatch, prices and deliverability is in
+  preparation.
+
+| Stochastic draws at one substation (2024) | Nearest-bus assignment on CATS |
+|---|---|
+| ![50 stochastic draws of daily load at one PG&E substation, inside the utility's monthly load range](data/figures/load_projection/stochastic/clt_eia930_year/frame_09_k050.png) | ![Voronoi cells of 1,861 candidate CATS buses with substations colored by utility](data/figures/load_projection/nodal/CATS/voronoi.png) |
+
 ## Motivation
 
 Capacity-expansion models of California typically run on **unrealistic network
